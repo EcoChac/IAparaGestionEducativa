@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IA en la Gestión Educativa | OVA</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --jade:#1B5E52;--jade-l:#2D7A6A;--terra:#C4622D;--gold:#E8A925;
+  --cream:#F7F3EE;--cream-d:#EDE8E1;--brown:#2C1810;--brown-l:#5C3D2E;
+  --white:#fff;--shadow:0 4px 20px rgba(0,0,0,.08);--r:12px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--brown);min-height:100vh}
+
+/* Textile border */
+.tborder{height:9px;background:repeating-linear-gradient(90deg,
+  var(--jade) 0 18px,var(--gold) 18px 27px,var(--terra) 27px 36px,var(--gold) 36px 45px)}
+
+/* Header */
+header{background:var(--jade);color:#fff;padding:2.5rem 2rem 2.2rem;position:relative;overflow:hidden}
+header::before{content:'';position:absolute;top:-70px;right:-70px;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.05)}
+header::after{content:'';position:absolute;bottom:-50px;left:35%;width:160px;height:160px;border-radius:50%;background:rgba(232,169,37,.12)}
+.hbadge{display:inline-block;background:var(--gold);color:var(--brown);font-size:.68rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;padding:.28rem .85rem;border-radius:20px;margin-bottom:.9rem}
+header h1{font-family:'Playfair Display',serif;font-size:clamp(1.55rem,4vw,2.35rem);line-height:1.2;margin-bottom:.5rem}
+header p.sub{font-size:.92rem;opacity:.82;max-width:500px;line-height:1.5}
+
+/* Progress */
+.pbar{background:var(--cream-d);padding:.9rem 1.5rem;border-bottom:1px solid rgba(0,0,0,.06);position:sticky;top:0;z-index:100}
+.psteps{display:flex;gap:.5rem;align-items:center;max-width:720px;margin:0 auto}
+.step{display:flex;align-items:center;gap:.45rem;cursor:pointer;padding:.25rem .5rem;border-radius:6px;transition:background .2s;flex:1}
+.step:hover{background:rgba(27,94,82,.08)}
+.snum{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:700;background:var(--cream);border:2px solid #ccc;color:#aaa;transition:all .3s;flex-shrink:0}
+.step.active .snum{background:var(--jade);border-color:var(--jade);color:#fff}
+.step.done  .snum{background:var(--jade-l);border-color:var(--jade-l);color:#fff}
+.slbl{font-size:.73rem;font-weight:600;color:#aaa;line-height:1.2}
+.step.active .slbl{color:var(--jade)}
+.step.done  .slbl{color:var(--jade-l)}
+.sdiv{flex:0 0 18px;height:2px;background:#ddd;border-radius:2px}
+
+/* Main */
+main{max-width:820px;margin:0 auto;padding:2rem 1.5rem 3rem}
+.sec{display:none}
+.sec.active{display:block;animation:fadeUp .4s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+
+/* Headings */
+.mtag{display:inline-flex;align-items:center;gap:.4rem;font-size:.68rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--terra);margin-bottom:.5rem}
+.mtag::before{content:'';display:inline-block;width:22px;height:2px;background:var(--terra)}
+h2.stitle{font-family:'Playfair Display',serif;font-size:clamp(1.4rem,3.5vw,2rem);color:var(--jade);margin-bottom:.75rem;line-height:1.22}
+.sintro{font-size:.97rem;line-height:1.72;color:var(--brown-l);margin-bottom:2rem;max-width:640px}
+.sh{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--jade);margin-bottom:.5rem}
+.slead{font-size:.84rem;color:var(--brown-l);margin-bottom:1.2rem}
+
+/* Info cards */
+.card{background:var(--white);border-radius:var(--r);padding:1.4rem 1.6rem;box-shadow:var(--shadow);margin-bottom:1.4rem;border-left:4px solid var(--jade)}
+.card h3{font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--jade);margin-bottom:.55rem}
+.card p{font-size:.93rem;line-height:1.68;color:var(--brown-l)}
+.card p strong{color:var(--brown)}
+.card p sup{font-size:.7rem;color:var(--terra);font-weight:700;cursor:default}
+
+/* Objective */
+.objbox{border:2px dashed var(--jade);border-radius:var(--r);padding:1.2rem 1.5rem;margin-bottom:1.8rem;background:rgba(27,94,82,.04)}
+.objbox h4{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;font-weight:700;color:var(--terra);margin-bottom:.4rem}
+.objbox p{font-size:.92rem;line-height:1.62;color:var(--brown);font-style:italic}
+
+/* Context bar */
+.ctxbar{background:var(--terra);color:#fff;border-radius:var(--r);padding:1rem 1.4rem;margin-bottom:2rem;font-size:.87rem;line-height:1.65}
+.ctxbar strong{font-size:.95rem;display:block;margin-bottom:.3rem}
+
+/* Callout */
+.callout{background:linear-gradient(135deg,rgba(27,94,82,.07),rgba(232,169,37,.05));border:1px solid rgba(27,94,82,.18);border-radius:var(--r);padding:1.1rem 1.4rem;margin-bottom:1.5rem;font-size:.9rem;line-height:1.68;color:var(--brown-l)}
+.callout strong{color:var(--jade)}
+.callout a{color:var(--jade);font-weight:600}
+
+/* Divider */
+.divider{height:1px;background:var(--cream-d);margin:2rem 0}
+
+/* Ref footnotes */
+.ref-list{margin-top:2rem;padding-top:1.5rem;border-top:2px solid var(--cream-d)}
+.ref-list h3{font-family:'Playfair Display',serif;font-size:1rem;color:var(--jade);margin-bottom:1rem}
+.ref-list ol{padding-left:1.2rem;display:flex;flex-direction:column;gap:.6rem}
+.ref-list li{font-size:.8rem;line-height:1.55;color:var(--brown-l)}
+.ref-list li a{color:var(--jade);font-weight:600;font-size:.78rem}
+
+/* ═══ CONCEPT MAP ═══ */
+.cmap-wrap{position:relative;margin-bottom:1.2rem}
+.cmap-bg{background:var(--white);border-radius:var(--r);box-shadow:var(--shadow);padding:1.5rem;position:relative}
+.cmap-grid{display:grid;grid-template-columns:1fr 130px 1fr;grid-template-rows:auto 130px auto;gap:24px;align-items:center;justify-items:center;position:relative;z-index:1}
+.cmap-center{width:130px;height:130px;border-radius:50%;background:var(--jade);color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:.82rem;line-height:1.35;box-shadow:0 6px 24px rgba(27,94,82,.3);user-select:none}
+.cmap-node{width:110px;min-height:72px;border-radius:10px;background:var(--white);border:2.5px solid var(--jade);display:flex;align-items:center;justify-content:center;text-align:center;font-size:.73rem;font-weight:700;color:var(--jade);cursor:pointer;padding:.6rem .5rem;line-height:1.35;transition:all .25s;user-select:none}
+.cmap-node:hover,.cmap-node.sel{background:var(--gold);border-color:var(--terra);color:var(--brown);transform:scale(1.06);box-shadow:0 4px 12px rgba(196,98,45,.22)}
+.cmap-svg{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.cmap-info{display:none;background:var(--white);border-radius:var(--r);padding:1.4rem 1.5rem;box-shadow:var(--shadow);border-left:4px solid var(--terra);margin-top:1rem;animation:fadeUp .3s ease}
+.cmap-info.vis{display:block}
+.cmap-info h4{font-family:'Playfair Display',serif;color:var(--jade);margin-bottom:.5rem;font-size:1rem}
+.cmap-info p{font-size:.9rem;line-height:1.68;color:var(--brown-l)}
+.tools{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.85rem}
+.ttag{background:var(--cream-d);border-radius:20px;padding:.2rem .72rem;font-size:.73rem;font-weight:700;color:var(--jade)}
+
+/* ═══ MATCHING PRACTICE ═══ */
+.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-bottom:1rem}
+.match-col{display:flex;flex-direction:column;gap:.5rem}
+.match-col h4{font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;font-weight:700;color:var(--terra);margin-bottom:.2rem}
+.mitem{background:var(--white);border:2px solid var(--cream-d);border-radius:8px;padding:.65rem .9rem;font-size:.82rem;cursor:pointer;transition:all .2s;line-height:1.4;user-select:none}
+.mitem:hover{border-color:var(--jade);background:rgba(27,94,82,.04)}
+.mitem.sel-left{border-color:var(--jade);background:rgba(27,94,82,.08);font-weight:700}
+.mitem.matched{border-color:#27ae60;background:rgba(39,174,96,.1);cursor:default;pointer-events:none}
+.mitem.wrong{border-color:var(--terra);background:rgba(196,98,45,.08)}
+.match-score{font-size:.85rem;font-weight:700;color:var(--jade);margin-top:.6rem}
+
+/* ═══ WORD SEARCH ═══ */
+.ws-wrap{background:var(--white);border-radius:var(--r);box-shadow:var(--shadow);padding:1.2rem;margin-bottom:1rem;overflow-x:auto}
+.ws-layout{display:flex;gap:1.5rem;flex-wrap:wrap;align-items:flex-start}
+.ws-table{border-collapse:collapse;flex-shrink:0}
+.ws-table td{
+  width:32px;height:32px;text-align:center;vertical-align:middle;
+  font-size:.78rem;font-weight:700;font-family:'Nunito',sans-serif;
+  cursor:pointer;border:1px solid var(--cream-d);border-radius:4px;
+  transition:background .15s,color .15s;user-select:none;color:var(--brown)
+}
+.ws-table td:hover{background:rgba(27,94,82,.08)}
+.ws-table td.ws-sel{background:rgba(232,169,37,.5);color:var(--brown)}
+.ws-table td.ws-found{background:var(--jade);color:#fff;cursor:default}
+.ws-table td.ws-wrong{background:rgba(196,98,45,.25)}
+.ws-words{flex:1;min-width:130px}
+.ws-words h4{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;font-weight:700;color:var(--terra);margin-bottom:.6rem}
+.ws-word-item{display:flex;align-items:center;gap:.5rem;font-size:.82rem;padding:.25rem 0;color:var(--brown-l);font-weight:600}
+.ws-word-item.found{color:var(--jade);text-decoration:line-through}
+.ws-word-item::before{content:'○';color:#ccc}
+.ws-word-item.found::before{content:'✓';color:var(--jade)}
+.ws-def{font-size:.72rem;color:var(--brown-l);line-height:1.4;margin-left:1rem;font-weight:400;font-style:italic}
+.ws-hint{font-size:.78rem;color:var(--brown-l);margin-top:.5rem;font-style:italic}
+
+/* ═══ FILL IN BLANKS ═══ */
+.blank-text{font-size:.95rem;line-height:2.2;color:var(--brown-l);background:var(--white);border-radius:var(--r);padding:1.4rem 1.6rem;box-shadow:var(--shadow);margin-bottom:1rem}
+.blank{display:inline-block;min-width:120px;border:none;border-bottom:2.5px solid var(--jade);background:transparent;font-family:'Nunito',sans-serif;font-size:.9rem;font-weight:700;color:var(--brown);text-align:center;padding:.1rem .4rem;outline:none;transition:border-color .2s}
+.blank:focus{border-color:var(--terra)}
+.blank.correct{border-color:#27ae60;color:#27ae60}
+.blank.incorrect{border-color:var(--terra);color:var(--terra)}
+.blank-result{margin-top:.8rem;padding:.8rem 1rem;border-radius:8px;font-size:.85rem;display:none}
+.blank-result.vis{display:block}
+.blank-result.ok{background:rgba(39,174,96,.1);color:#27ae60}
+.blank-result.bad{background:rgba(196,98,45,.08);color:var(--terra)}
+
+/* ═══ SCENARIOS ═══ */
+.sc-card{background:var(--white);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);margin-bottom:1.2rem}
+.sc-hdr{color:#fff;padding:.9rem 1.4rem;display:flex;align-items:center;gap:.9rem;cursor:pointer;user-select:none}
+.sc-hdr.j{background:var(--jade)}
+.sc-hdr.t{background:var(--terra)}
+.sc-hdr.g{background:#3D6B35}
+.sc-av{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0}
+.sc-meta h4{font-weight:700;font-size:.93rem;margin-bottom:.12rem}
+.sc-meta span{font-size:.76rem;opacity:.82}
+.sc-tog{margin-left:auto;transition:transform .3s;flex-shrink:0;font-size:.85rem}
+.sc-body{max-height:0;overflow:hidden;transition:max-height .45s ease}
+.sc-body.open{max-height:500px}
+.sc-in{padding:1.4rem}
+.sc-sit{font-size:.9rem;line-height:1.68;color:var(--brown-l);margin-bottom:1rem;padding-bottom:1rem;border-bottom:1px solid var(--cream-d)}
+.sc-sol{background:var(--cream);border-radius:8px;padding:1rem 1.1rem;font-size:.87rem;line-height:1.65;color:var(--brown-l)}
+.sc-sol strong{color:var(--jade);display:block;margin-bottom:.4rem}
+
+/* ═══ QUIZ ═══ */
+.name-field{background:var(--white);border-radius:var(--r);padding:1.2rem 1.5rem;box-shadow:var(--shadow);margin-bottom:1.5rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.name-field label{font-weight:700;font-size:.88rem;color:var(--jade);white-space:nowrap}
+.name-input{flex:1;min-width:180px;border:2px solid var(--cream-d);border-radius:8px;padding:.5rem .9rem;font-family:'Nunito',sans-serif;font-size:.9rem;color:var(--brown);outline:none;transition:border-color .2s}
+.name-input:focus{border-color:var(--jade)}
+
+.qblock{background:var(--white);border-radius:var(--r);padding:1.4rem 1.5rem;box-shadow:var(--shadow);margin-bottom:1.2rem;position:relative}
+.qnum{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--terra);margin-bottom:.45rem}
+.qtxt{font-weight:600;font-size:.94rem;color:var(--brown);margin-bottom:1rem;line-height:1.5}
+.qtype-tag{position:absolute;top:1rem;right:1rem;font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:.18rem .55rem;border-radius:20px;background:var(--cream-d);color:var(--brown-l)}
+
+/* MC options */
+.opts{display:flex;flex-direction:column;gap:.55rem}
+.opt{display:flex;align-items:flex-start;gap:.7rem;padding:.65rem 1rem;border-radius:8px;border:2px solid var(--cream-d);cursor:pointer;transition:all .2s;font-size:.87rem;line-height:1.45;user-select:none}
+.opt:hover{border-color:var(--jade);background:rgba(27,94,82,.04)}
+.opt input{margin-top:2px;accent-color:var(--jade);flex-shrink:0}
+.opt.correct{background:rgba(39,174,96,.09);border-color:#27ae60}
+.opt.incorrect{background:rgba(196,98,45,.08);border-color:var(--terra)}
+.opt.correct .opt-mark::after{content:' ✓'}
+.opt.incorrect .opt-mark::after{content:' ✗'}
+
+/* TF */
+.tf-row{display:flex;gap:.8rem}
+.tf-btn{flex:1;padding:.7rem;border-radius:8px;border:2px solid var(--cream-d);background:var(--white);font-family:'Nunito',sans-serif;font-size:.9rem;font-weight:700;cursor:pointer;transition:all .2s;color:var(--brown-l)}
+.tf-btn:hover{border-color:var(--jade)}
+.tf-btn.sel{border-color:var(--jade);background:rgba(27,94,82,.08);color:var(--jade)}
+.tf-btn.correct{border-color:#27ae60;background:rgba(39,174,96,.1);color:#1a7a3c}
+.tf-btn.incorrect{border-color:var(--terra);background:rgba(196,98,45,.08);color:var(--terra)}
+
+/* Blank quiz */
+.q-blank{border:none;border-bottom:2.5px solid var(--jade);background:transparent;font-family:'Nunito',sans-serif;font-size:.9rem;font-weight:700;color:var(--brown);min-width:140px;text-align:center;padding:.1rem .4rem;outline:none}
+.q-blank.correct{border-color:#27ae60;color:#1a7a3c}
+.q-blank.incorrect{border-color:var(--terra);color:var(--terra)}
+
+/* Ordering drag */
+.order-list{display:flex;flex-direction:column;gap:.5rem;margin-bottom:.5rem}
+.order-item{display:flex;align-items:center;gap:.7rem;background:var(--white);border:2px solid var(--cream-d);border-radius:8px;padding:.65rem 1rem;font-size:.87rem;cursor:grab;user-select:none;transition:all .2s}
+.order-item:hover{border-color:var(--jade);background:rgba(27,94,82,.04)}
+.order-item.dragging{opacity:.4;border-color:var(--jade)}
+.order-item.drag-over{border-color:var(--terra);background:rgba(196,98,45,.04)}
+.order-num{width:24px;height:24px;border-radius:50%;background:var(--jade);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;flex-shrink:0}
+.order-item.correct-pos .order-num{background:#27ae60}
+.order-item.wrong-pos  .order-num{background:var(--terra)}
+
+/* Quiz matching (dropdowns) */
+.qmatch-table{width:100%;border-collapse:separate;border-spacing:0 .45rem}
+.qmatch-table td{padding:.4rem .6rem;font-size:.87rem}
+.qmatch-table td:first-child{font-weight:600;color:var(--brown);width:55%}
+.qmatch-sel{width:100%;border:2px solid var(--cream-d);border-radius:8px;padding:.45rem .7rem;font-family:'Nunito',sans-serif;font-size:.82rem;color:var(--brown);background:var(--white);outline:none;cursor:pointer}
+.qmatch-sel:focus{border-color:var(--jade)}
+.qmatch-sel.correct{border-color:#27ae60;background:rgba(39,174,96,.08)}
+.qmatch-sel.incorrect{border-color:var(--terra);background:rgba(196,98,45,.08)}
+
+/* Feedback */
+.fb{display:none;margin-top:.8rem;padding:.78rem 1rem;border-radius:8px;font-size:.85rem;line-height:1.55}
+.fb.show-ok {display:block;background:rgba(39,174,96,.09);color:#1a7a3c}
+.fb.show-bad{display:block;background:rgba(196,98,45,.08);color:var(--terra)}
+.fb .fb-why{margin-top:.35rem;font-size:.82rem;opacity:.85}
+
+/* Score */
+.score-box{display:none;text-align:center;background:var(--white);border-radius:var(--r);padding:2rem;box-shadow:var(--shadow);margin-top:1.5rem}
+.score-box.vis{display:block}
+.score-big{font-family:'Playfair Display',serif;font-size:3.2rem;color:var(--jade);font-weight:700}
+.score-sub{font-size:.88rem;color:var(--brown-l);margin-top:.25rem}
+.score-pct{font-size:1.1rem;font-weight:700;color:var(--brown);margin-top:.5rem}
+.score-msg{font-size:.95rem;color:var(--brown-l);margin-top:.5rem;line-height:1.5}
+.score-bar-wrap{background:var(--cream-d);border-radius:20px;height:12px;margin:1rem auto;max-width:300px;overflow:hidden}
+.score-bar{height:100%;border-radius:20px;background:var(--jade);transition:width 1s ease}
+
+/* Full references (momento 3) */
+.ref-cards{display:grid;gap:.9rem;margin-bottom:2rem}
+.rc{background:var(--white);border-radius:var(--r);padding:1.1rem 1.4rem;box-shadow:var(--shadow);display:flex;gap:1rem;align-items:flex-start}
+.rc-icon{font-size:1.5rem;flex-shrink:0;margin-top:.1rem}
+.rc-type{font-size:.66rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--terra);margin-bottom:.28rem}
+.rc-title{font-weight:600;font-size:.87rem;color:var(--brown);margin-bottom:.18rem;line-height:1.42}
+.rc-meta{font-size:.77rem;color:var(--brown-l);line-height:1.45}
+.rc a{display:inline-block;margin-top:.38rem;font-size:.77rem;color:var(--jade);font-weight:700;text-decoration:none}
+.rc a:hover{text-decoration:underline}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:.45rem;padding:.78rem 1.7rem;border-radius:8px;font-family:'Nunito',sans-serif;font-size:.9rem;font-weight:700;cursor:pointer;transition:all .2s;border:none;text-decoration:none}
+.btn-p{background:var(--jade);color:#fff}
+.btn-p:hover{background:var(--jade-l);transform:translateY(-1px)}
+.btn-s{background:transparent;color:var(--jade);border:2px solid var(--jade)}
+.btn-s:hover{background:rgba(27,94,82,.07)}
+.btn-g{background:var(--gold);color:var(--brown)}
+.btn-g:hover{background:#d49920}
+.btn-dl{background:var(--terra);color:#fff}
+.btn-dl:hover{background:#a8501f}
+.navbtns{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--cream-d)}
+
+/* Activity tabs (M2) */
+.act-tabs{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1.5rem;border-bottom:2px solid var(--cream-d);padding-bottom:.5rem}
+.act-tab{background:none;border:none;font-family:'Nunito',sans-serif;font-size:.83rem;font-weight:700;color:var(--brown-l);cursor:pointer;padding:.45rem .9rem;border-radius:6px;transition:all .2s}
+.act-tab:hover{background:rgba(27,94,82,.07);color:var(--jade)}
+.act-tab.active{background:var(--jade);color:#fff}
+.act-panel{display:none}
+.act-panel.active{display:block;animation:fadeUp .3s ease}
+
+footer{background:var(--jade);color:rgba(255,255,255,.65);text-align:center;padding:1.5rem 1rem;font-size:.77rem;line-height:1.7}
+footer strong{color:#fff}
+
+@media(max-width:600px){
+  .slbl{display:none}
+  .match-grid{grid-template-columns:1fr}
+  .ws-layout{flex-direction:column}
+  .cmap-grid{gap:14px;grid-template-columns:1fr 110px 1fr;grid-template-rows:auto 110px auto}
+  .cmap-center{width:110px;height:110px;font-size:.75rem}
+  .cmap-node{width:92px;font-size:.68rem}
+  .ws-table td{width:24px;height:24px;font-size:.68rem}
+  main{padding:1.4rem 1rem 2.5rem}
+}
+</style>
+</head>
+<body>
+
+<div class="tborder"></div>
+
+<header>
+  <div class="hbadge">Objeto Virtual de Aprendizaje</div>
+  <h1>Inteligencia Artificial<br>en la Gestión Educativa</h1>
+  <p class="sub">Guía práctica para directores, docentes y coordinadores de ONG educativas en Guatemala, con énfasis en contextos rurales.</p>
+</header>
+
+<div class="pbar">
+  <div class="psteps">
+    <div class="step active" id="step1" onclick="goTo(1)"><div class="snum">1</div><div class="slbl">Presentación</div></div>
+    <div class="sdiv"></div>
+    <div class="step" id="step2" onclick="goTo(2)"><div class="snum">2</div><div class="slbl">Construcción</div></div>
+    <div class="sdiv"></div>
+    <div class="step" id="step3" onclick="goTo(3)"><div class="snum">3</div><div class="slbl">Evaluación</div></div>
+  </div>
+</div>
+
+<main>
+
+<!-- ═══════════════════════════════════════════
+     MOMENTO 1: PRESENTACIÓN
+═══════════════════════════════════════════ -->
+<section class="sec active" id="sec1">
+  <div class="mtag">Momento 1</div>
+  <h2 class="stitle">Presentación y Contextualización</h2>
+  <p class="sintro">
+    La inteligencia artificial está transformando la manera en que gestionamos procesos educativos en todo el mundo. Este OVA te invita a explorar qué es la IA, cómo funciona en la práctica educativa y qué significa —con sus oportunidades y límites— para los contextos rurales de Guatemala.
+  </p>
+
+  <div class="objbox">
+    <h4>🎯 Objetivo de aprendizaje</h4>
+    <p>Al finalizar este OVA, podrás identificar qué es la Inteligencia Artificial y cómo puede aplicarse en la gestión educativa, reconociendo sus oportunidades y desafíos específicos en el contexto rural guatemalteco.</p>
+  </div>
+
+  <div class="ctxbar">
+    <strong>📍 Contexto: Guatemala rural</strong>
+    Según el MINEDUC, más del 60 % de los centros educativos de Guatemala se ubican en áreas rurales, donde la conectividad es limitada, la diversidad lingüística es alta y los recursos tecnológicos son escasos.<sup>[5]</sup> Esta realidad no excluye a los profesionales de la educación del acceso a herramientas de IA —al contrario, hace más urgente entenderlas y saber adaptarlas.
+  </div>
+
+  <div class="card">
+    <h3>¿Qué es la Inteligencia Artificial?</h3>
+    <p>La <strong>Inteligencia Artificial (IA)</strong> es un campo de la informática que busca crear sistemas capaces de realizar tareas que normalmente requieren inteligencia humana: razonar, aprender de datos, entender lenguaje natural, reconocer imágenes y tomar decisiones.<sup>[1]</sup> No es una tecnología única, sino un conjunto de disciplinas que incluyen el aprendizaje automático (<em>machine learning</em>), el procesamiento del lenguaje natural (NLP) y las redes neuronales.<sup>[2]</sup></p>
+  </div>
+
+  <div class="card">
+    <h3>Tipos de IA relevantes en educación</h3>
+    <p><strong>IA Generativa:</strong> Herramientas como ChatGPT, Gemini o Claude que crean texto, imágenes o código a partir de instrucciones en lenguaje natural. Son las más accesibles para educadores sin formación técnica.<sup>[3]</sup></p>
+    <p style="margin-top:.7rem"><strong>Aprendizaje automático (ML):</strong> Sistemas que aprenden de datos para hacer predicciones, como identificar estudiantes en riesgo de deserción o personalizar rutas de aprendizaje.<sup>[2]</sup></p>
+    <p style="margin-top:.7rem"><strong>Procesamiento del Lenguaje Natural (NLP):</strong> Permite que las computadoras entiendan y generen texto humano. Es la base de los traductores automáticos, asistentes virtuales y correctores de texto.<sup>[1]</sup></p>
+  </div>
+
+  <div class="card">
+    <h3>La IA en educación: panorama mundial</h3>
+    <p>La UNESCO (2021) señala que la IA en educación tiene potencial para <strong>reducir brechas educativas</strong>, personalizar el aprendizaje, apoyar a docentes con tareas administrativas y mejorar la toma de decisiones institucionales.<sup>[1]</sup> Holmes et al. (2019) identifican cuatro usos principales: IA <em>para</em> el aprendizaje (sistemas adaptativos), IA <em>de</em> el aprendizaje (análisis de comportamiento), IA <em>para</em> los docentes (apoyo administrativo) e IA <em>como</em> objeto de estudio (educación sobre IA).<sup>[2]</sup></p>
+    <p style="margin-top:.7rem">El <em>Beijing Consensus on Artificial Intelligence and Education</em> (UNESCO, 2019) establece que los sistemas de IA deben estar <strong>centrados en el ser humano</strong>, ser inclusivos y respetar la diversidad cultural y lingüística de las comunidades donde se implementan.<sup>[3]</sup></p>
+  </div>
+
+  <div class="card">
+    <h3>IA en Guatemala rural: oportunidades concretas</h3>
+    <p>En el contexto guatemalteco, la IA puede apoyar en varios ámbitos críticos:<sup>[1,5]</sup></p>
+    <p style="margin-top:.6rem">• <strong>Automatización administrativa:</strong> Redacción de informes, comunicados y reportes para supervisores, liberando tiempo para el trabajo pedagógico.</p>
+    <p style="margin-top:.4rem">• <strong>Materiales diferenciados:</strong> Creación rápida de actividades adaptadas a múltiples niveles, esencial en aulas multigrado rurales.</p>
+    <p style="margin-top:.4rem">• <strong>Comunicación interlingüe:</strong> Apoyo en traducción de materiales a idiomas mayas (Kaqchikel, Q'eqchi', Mam, K'iche'), siempre con revisión de hablantes nativos.<sup>[6]</sup></p>
+    <p style="margin-top:.4rem">• <strong>Análisis de datos:</strong> Sistematización de datos de asistencia, desempeño y vulnerabilidad para ONG y coordinadores que reportan a donantes internacionales.</p>
+  </div>
+
+  <div class="card">
+    <h3>Desafíos y limitaciones en el contexto rural</h3>
+    <p>La UNESCO (2023) advierte que la IA generativa presenta riesgos si no se usa con criterio: puede producir información incorrecta (<em>alucinaciones</em>), reforzar sesgos existentes y ampliar las brechas si no hay acceso equitativo.<sup>[4]</sup></p>
+    <p style="margin-top:.7rem">En Guatemala rural, los desafíos específicos son:<sup>[5,6]</sup></p>
+    <p style="margin-top:.5rem">• <strong>Conectividad limitada:</strong> Muchas comunidades tienen acceso intermitente o nulo a internet, lo que limita el uso en tiempo real de herramientas en la nube.</p>
+    <p style="margin-top:.4rem">• <strong>Brecha lingüística:</strong> Los idiomas mayas guatemaltecos tienen escasa representación en los sistemas de IA actuales, entrenados principalmente en inglés y español estándar.</p>
+    <p style="margin-top:.4rem">• <strong>Sesgo algorítmico:</strong> Los modelos de IA pueden reflejar perspectivas culturales no alineadas con los valores y realidades de las comunidades indígenas.</p>
+    <p style="margin-top:.4rem">• <strong>Privacidad de datos:</strong> Los datos de menores de edad y comunidades vulnerables requieren manejo ético y seguro.</p>
+  </div>
+
+  <div class="card">
+    <h3>Ética y uso responsable de la IA en educación</h3>
+    <p>La UNESCO (2023) establece que los educadores deben actuar como <strong>guías críticos</strong> del uso de la IA, no como usuarios pasivos.<sup>[4]</sup> Esto implica:</p>
+    <p style="margin-top:.6rem">• <strong>Verificar siempre</strong> la información generada por la IA antes de usarla con estudiantes o en documentos oficiales.</p>
+    <p style="margin-top:.4rem">• <strong>Preservar la agencia pedagógica:</strong> El criterio docente y la relación humana con los estudiantes son insustituibles.</p>
+    <p style="margin-top:.4rem">• <strong>Ser transparente</strong> con la comunidad educativa sobre qué herramientas se usan y para qué.</p>
+    <p style="margin-top:.4rem">• <strong>No compartir datos sensibles</strong> de estudiantes (nombres, calificaciones, situación familiar) en herramientas de IA públicas sin salvaguardas.</p>
+  </div>
+
+  <div class="callout">
+    <strong>Nota importante:</strong> No se necesita ser experto en tecnología para usar herramientas de IA. Lo más valioso que puedes aportar es tu <strong>conocimiento del contexto local</strong>: las necesidades reales de tu comunidad, los idiomas que se hablan y la cultura en la que trabajas.
+  </div>
+
+  <!-- Referencias Momento 1 -->
+  <div class="ref-list">
+    <h3>📚 Referencias — Momento 1</h3>
+    <ol>
+      <li>Miao, F., Holmes, W., Huang, R., & Zhang, H. (2021). <em>AI and Education: A Guidance for Policymakers.</em> UNESCO Publishing, París. <a href="https://unesdoc.unesco.org/ark:/48223/pf0000376709" target="_blank">↗ Ver documento</a></li>
+      <li>Holmes, W., Bialik, M., & Fadel, C. (2019). <em>Artificial Intelligence in Education: Promises and Implications for Teaching and Learning.</em> Center for Curriculum Redesign, Boston. <a href="https://curriculumredesign.org" target="_blank">↗ CCR</a></li>
+      <li>UNESCO. (2019). <em>Beijing Consensus on Artificial Intelligence and Education.</em> UNESCO, Pekín. <a href="https://unesdoc.unesco.org/ark:/48223/pf0000368303" target="_blank">↗ Ver documento</a></li>
+      <li>UNESCO. (2023). <em>Guidance for Generative AI in Education and Research.</em> UNESCO Publishing. <a href="https://unesdoc.unesco.org/ark:/48223/pf0000386693" target="_blank">↗ Ver documento</a></li>
+      <li>MINEDUC / DIGEDUCA. Portal oficial de evaluación educativa de Guatemala. <a href="https://www.mineduc.gob.gt/digeduca/" target="_blank">↗ DIGEDUCA</a></li>
+      <li>USAID Guatemala. Informes de educación y tecnología en comunidades rurales. <a href="https://www.usaid.gov/guatemala" target="_blank">↗ USAID Guatemala</a></li>
+    </ol>
+  </div>
+
+  <div class="navbtns">
+    <button class="btn btn-p" onclick="goTo(2)">Continuar al Momento 2 →</button>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     MOMENTO 2: CONSTRUCCIÓN
+═══════════════════════════════════════════ -->
+<section class="sec" id="sec2">
+  <div class="mtag">Momento 2</div>
+  <h2 class="stitle">Construcción del Aprendizaje</h2>
+  <p class="sintro">
+    Explora cómo la IA se aplica en educación a través de cinco actividades interactivas. Trabaja a tu ritmo y en el orden que prefieras.
+  </p>
+
+  <!-- Activity tabs -->
+  <div class="act-tabs">
+    <button class="act-tab active" onclick="showAct('act-map',this)">🗺 Mapa</button>
+    <button class="act-tab" onclick="showAct('act-match',this)">🔗 Emparejar</button>
+    <button class="act-tab" onclick="showAct('act-ws',this)">🔍 Sopa</button>
+    <button class="act-tab" onclick="showAct('act-fill',this)">✏️ Completar</button>
+    <button class="act-tab" onclick="showAct('act-esc',this)">🎭 Escenarios</button>
+  </div>
+
+  <!-- ACT 1: Concept Map -->
+  <div class="act-panel active" id="act-map">
+    <h3 class="sh">🗺 Mapa Conceptual Interactivo</h3>
+    <p class="slead">Haz clic en cada nodo para explorar cómo la IA se aplica en esa área.</p>
+    <div class="cmap-wrap">
+      <div class="cmap-bg">
+        <svg class="cmap-svg" id="cmapSvg"></svg>
+        <div class="cmap-grid" id="cmapGrid">
+          <div></div>
+          <div class="cmap-node" id="cm1" onclick="cmSel(1)">📊<br>Gestión<br>Administrativa</div>
+          <div></div>
+          <div class="cmap-node" id="cm3" onclick="cmSel(3)">🌐<br>Comunicación<br>e Inclusión</div>
+          <div class="cmap-center" id="cmCenter">IA en<br>Educación</div>
+          <div class="cmap-node" id="cm4" onclick="cmSel(4)">📈<br>Evaluación<br>y Datos</div>
+          <div></div>
+          <div class="cmap-node" id="cm2" onclick="cmSel(2)">📚<br>Aprendizaje<br>Personalizado</div>
+          <div></div>
+        </div>
+      </div>
+    </div>
+    <div class="cmap-info" id="cmInfo">
+      <h4 id="cmTitle"></h4>
+      <p id="cmDesc"></p>
+      <div class="tools" id="cmTools"></div>
+    </div>
+  </div>
+
+  <!-- ACT 2: Matching -->
+  <div class="act-panel" id="act-match">
+    <h3 class="sh">🔗 Emparejar Conceptos y Definiciones</h3>
+    <p class="slead">Haz clic en un concepto de la izquierda y luego en su definición correcta de la derecha.</p>
+    <div class="match-grid">
+      <div class="match-col">
+        <h4>Concepto</h4>
+        <div class="mitem" id="ml-1" onclick="matchLeft(1)">IA Generativa</div>
+        <div class="mitem" id="ml-2" onclick="matchLeft(2)">Machine Learning</div>
+        <div class="mitem" id="ml-3" onclick="matchLeft(3)">Brecha Digital</div>
+        <div class="mitem" id="ml-4" onclick="matchLeft(4)">Personalización</div>
+        <div class="mitem" id="ml-5" onclick="matchLeft(5)">Sesgo Algorítmico</div>
+        <div class="mitem" id="ml-6" onclick="matchLeft(6)">NLP</div>
+      </div>
+      <div class="match-col">
+        <h4>Definición</h4>
+        <div class="mitem" id="mr-A" onclick="matchRight('A')">Adaptación del contenido al ritmo y nivel de cada estudiante</div>
+        <div class="mitem" id="mr-B" onclick="matchRight('B')">Tecnología que permite a las computadoras entender y generar lenguaje humano</div>
+        <div class="mitem" id="mr-C" onclick="matchRight('C')">Desigualdad en el acceso a tecnología entre grupos o regiones</div>
+        <div class="mitem" id="mr-D" onclick="matchRight('D')">Subcampo de la IA donde los sistemas aprenden de datos sin ser programados explícitamente</div>
+        <div class="mitem" id="mr-E" onclick="matchRight('E')">Error sistemático en la IA debido a datos de entrenamiento no representativos</div>
+        <div class="mitem" id="mr-F" onclick="matchRight('F')">Tecnología que crea contenido nuevo: texto, imágenes o audio a partir de instrucciones</div>
+      </div>
+    </div>
+    <div class="match-score" id="matchScore"></div>
+    <button class="btn btn-s" style="margin-top:.8rem;font-size:.82rem;padding:.5rem 1.1rem" onclick="resetMatch()">↺ Reiniciar</button>
+  </div>
+
+  <!-- ACT 3: Word Search -->
+  <div class="act-panel" id="act-ws">
+    <h3 class="sh">🔍 Sopa de Letras</h3>
+    <p class="slead">Encuentra las 10 palabras clave. Haz clic en la primera letra y luego en la última.</p>
+    <div class="ws-wrap">
+      <div class="ws-layout">
+        <table class="ws-table" id="wsTable"></table>
+        <div class="ws-words">
+          <h4>Palabras a encontrar</h4>
+          <div id="wsWordList"></div>
+          <div class="ws-hint">Horizontal → Vertical ↓ Diagonal ↘</div>
+        </div>
+      </div>
+    </div>
+    <div id="wsDefPanel" style="display:none;background:rgba(27,94,82,.07);border-radius:10px;padding:1rem 1.2rem;margin-top:.8rem;font-size:.88rem;line-height:1.6;color:var(--brown-l)">
+      <strong id="wsDefWord" style="color:var(--jade)"></strong>: <span id="wsDefText"></span>
+    </div>
+  </div>
+
+  <!-- ACT 4: Fill in Blanks -->
+  <div class="act-panel" id="act-fill">
+    <h3 class="sh">✏️ Completa la Oración</h3>
+    <p class="slead">Escribe la palabra correcta en cada espacio en blanco y presiona <em>Verificar</em>.</p>
+    <div class="blank-text" id="fillText">
+      La <input class="blank" id="b1" placeholder="?"> artificial como ChatGPT puede crear texto a partir de instrucciones en lenguaje natural.<br><br>
+      La UNESCO recomienda que los educadores actúen como guías <input class="blank" id="b2" placeholder="?"> del uso de estas herramientas.<br><br>
+      En Guatemala rural, la principal limitación técnica es la falta de <input class="blank" id="b3" placeholder="?">.<br><br>
+      Los idiomas mayas como el Kaqchikel tienen escasa <input class="blank" id="b4" placeholder="?"> en los sistemas de IA actuales.<br><br>
+      Los sistemas de IA que aprenden de datos sin ser programados explícitamente usan <input class="blank" id="b5" placeholder="?"> automático.
+    </div>
+    <div class="blank-result" id="fillResult"></div>
+    <div style="display:flex;gap:.8rem;flex-wrap:wrap;margin-top:.8rem">
+      <button class="btn btn-g" onclick="checkBlanks()" style="font-size:.85rem;padding:.6rem 1.3rem">✓ Verificar</button>
+      <button class="btn btn-s" onclick="resetBlanks()" style="font-size:.85rem;padding:.6rem 1.1rem">↺ Reiniciar</button>
+    </div>
+  </div>
+
+  <!-- ACT 5: Scenarios -->
+  <div class="act-panel" id="act-esc">
+    <h3 class="sh">🎭 Escenarios Prácticos</h3>
+    <p class="slead">Haz clic en cada caso para ver cómo la IA puede aplicarse en esa realidad.</p>
+
+    <div class="sc-card">
+      <div class="sc-hdr j" onclick="togSc(this)">
+        <div class="sc-av">👩‍💼</div>
+        <div class="sc-meta"><h4>María Elena — Directora escolar</h4><span>📍 Sololá · Comunidad rural Kaqchikel</span></div>
+        <span class="sc-tog">▼</span>
+      </div>
+      <div class="sc-body">
+        <div class="sc-in">
+          <div class="sc-sit">María Elena dirige una escuela con 180 estudiantes y 6 docentes. Cada mes dedica tres días a redactar informes para el supervisor y comunicados para padres que hablan principalmente Kaqchikel. El tiempo administrativo le resta horas de acompañamiento pedagógico.</div>
+          <div class="sc-sol"><strong>💡 ¿Cómo puede ayudar la IA?</strong>Usa <strong>ChatGPT</strong> para redactar informes en minutos proporcionando los datos clave. Para comunicados, usa la IA para el borrador en español y lo revisa con un colaborador bilingüe Kaqchikel. Resultado: de 3 días a 4 horas de trabajo administrativo.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sc-card">
+      <div class="sc-hdr t" onclick="togSc(this)">
+        <div class="sc-av">👨‍💻</div>
+        <div class="sc-meta"><h4>Carlos — Coordinador de ONG educativa</h4><span>📍 Quiché · Área de influencia Q'eqchi'</span></div>
+        <span class="sc-tog">▼</span>
+      </div>
+      <div class="sc-body">
+        <div class="sc-in">
+          <div class="sc-sit">Carlos coordina becas para 320 jóvenes en 14 comunidades. Consolidar datos de asistencia y desempeño para reportes trimestrales a donantes internacionales le tomaba dos semanas completas de trabajo.</div>
+          <div class="sc-sol"><strong>💡 ¿Cómo puede ayudar la IA?</strong>Organiza sus datos en <strong>Google Sheets</strong> y usa <strong>Claude.ai</strong> para analizar tablas y generar narrativas de reportes. También crea guías de entrevista y sistematiza respuestas de beneficiarios. Los reportes bajaron de 2 semanas a 3 días.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sc-card">
+      <div class="sc-hdr g" onclick="togSc(this)">
+        <div class="sc-av">👩‍🏫</div>
+        <div class="sc-meta"><h4>Lucía — Docente de primaria</h4><span>📍 San Marcos · Aula multigrado rural</span></div>
+        <span class="sc-tog">▼</span>
+      </div>
+      <div class="sc-body">
+        <div class="sc-in">
+          <div class="sc-sit">Lucía tiene 38 estudiantes con niveles muy distintos de lectoescritura. Preparar materiales diferenciados para tres niveles distintos le tomaba dos horas adicionales por actividad semanal.</div>
+          <div class="sc-sol"><strong>💡 ¿Cómo puede ayudar la IA?</strong>Usa <strong>ChatGPT</strong> para crear fichas de trabajo adaptadas a tres niveles usando los temas del curriculum MINEDUC. Con <strong>Canva IA</strong> crea materiales visuales para estudiantes que aún no dominan la lectura. Una actividad que tomaba 2 horas ahora toma 20 minutos.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="navbtns">
+    <button class="btn btn-s" onclick="goTo(1)">← Volver</button>
+    <button class="btn btn-p" onclick="goTo(3)">Continuar a Evaluación →</button>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     MOMENTO 3: CIERRE / EVALUACIÓN
+═══════════════════════════════════════════ -->
+<section class="sec" id="sec3">
+  <div class="mtag">Momento 3</div>
+  <h2 class="stitle">Evaluación con Retroalimentación</h2>
+  <p class="sintro">Responde las 12 preguntas en distintos formatos. Recibirás retroalimentación inmediata y podrás descargar tu reporte al finalizar.</p>
+
+  <!-- Name -->
+  <div class="name-field">
+    <label for="stuName">👤 Tu nombre (opcional para el reporte):</label>
+    <input class="name-input" id="stuName" type="text" placeholder="Ingresa tu nombre...">
+  </div>
+
+  <!-- Q1 - MC -->
+  <div class="qblock"><span class="qtype-tag">Opción Múltiple</span>
+    <div class="qnum">Pregunta 1 de 12</div>
+    <div class="qtxt">¿Cuál es la descripción más precisa de la Inteligencia Artificial?</div>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="q1" value="a"> <span>Un robot físico que reemplaza al docente frente al grupo</span></label>
+      <label class="opt"><input type="radio" name="q1" value="b"> <span>Un conjunto de tecnologías que realizan tareas que requieren inteligencia humana, como entender texto o aprender de datos</span></label>
+      <label class="opt"><input type="radio" name="q1" value="c"> <span>Un programa que solo funciona con conexión de fibra óptica de alta velocidad</span></label>
+      <label class="opt"><input type="radio" name="q1" value="d"> <span>Una base de datos con todo el conocimiento humano almacenado</span></label>
+    </div>
+    <div class="fb" id="fb1"></div>
+  </div>
+
+  <!-- Q2 - TF -->
+  <div class="qblock"><span class="qtype-tag">Verdadero / Falso</span>
+    <div class="qnum">Pregunta 2 de 12</div>
+    <div class="qtxt">Afirmación: <em>"La IA generativa puede reemplazar completamente al docente guatemalteco en el proceso educativo."</em></div>
+    <div class="tf-row">
+      <button class="tf-btn" id="tf2v" onclick="setTF(2,'V')">✓ Verdadero</button>
+      <button class="tf-btn" id="tf2f" onclick="setTF(2,'F')">✗ Falso</button>
+    </div>
+    <div class="fb" id="fb2"></div>
+  </div>
+
+  <!-- Q3 - TF -->
+  <div class="qblock"><span class="qtype-tag">Verdadero / Falso</span>
+    <div class="qnum">Pregunta 3 de 12</div>
+    <div class="qtxt">Afirmación: <em>"ChatGPT puede ayudar a una directora rural a redactar comunicados para padres de familia en menos tiempo."</em></div>
+    <div class="tf-row">
+      <button class="tf-btn" id="tf3v" onclick="setTF(3,'V')">✓ Verdadero</button>
+      <button class="tf-btn" id="tf3f" onclick="setTF(3,'F')">✗ Falso</button>
+    </div>
+    <div class="fb" id="fb3"></div>
+  </div>
+
+  <!-- Q4 - TF -->
+  <div class="qblock"><span class="qtype-tag">Verdadero / Falso</span>
+    <div class="qnum">Pregunta 4 de 12</div>
+    <div class="qtxt">Afirmación: <em>"Los sistemas de IA actuales tienen igual representación y precisión en Kaqchikel que en inglés o español."</em></div>
+    <div class="tf-row">
+      <button class="tf-btn" id="tf4v" onclick="setTF(4,'V')">✓ Verdadero</button>
+      <button class="tf-btn" id="tf4f" onclick="setTF(4,'F')">✗ Falso</button>
+    </div>
+    <div class="fb" id="fb4"></div>
+  </div>
+
+  <!-- Q5 - MC -->
+  <div class="qblock"><span class="qtype-tag">Opción Múltiple</span>
+    <div class="qnum">Pregunta 5 de 12</div>
+    <div class="qtxt">¿Cuál es la principal limitación técnica de la IA para profesionales en zonas rurales de Guatemala?</div>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="q5" value="a"> <span>La IA no puede usarse en español</span></label>
+      <label class="opt"><input type="radio" name="q5" value="b"> <span>La conectividad limitada y la escasa representación de idiomas mayas en los sistemas de IA</span></label>
+      <label class="opt"><input type="radio" name="q5" value="c"> <span>La IA solo funciona para universidades y centros de investigación</span></label>
+      <label class="opt"><input type="radio" name="q5" value="d"> <span>Se necesita un equipo técnico de al menos diez personas para operar la IA</span></label>
+    </div>
+    <div class="fb" id="fb5"></div>
+  </div>
+
+  <!-- Q6 - BLANK -->
+  <div class="qblock"><span class="qtype-tag">Completar</span>
+    <div class="qnum">Pregunta 6 de 12</div>
+    <div class="qtxt">Completa con la palabra correcta:</div>
+    <p style="font-size:.92rem;line-height:2;color:var(--brown-l)">
+      "La UNESCO (2021) señala que la IA puede reducir las <input class="q-blank" id="qb6" placeholder="___"> educativas y personalizar el aprendizaje."
+    </p>
+    <div class="fb" id="fb6"></div>
+  </div>
+
+  <!-- Q7 - BLANK -->
+  <div class="qblock"><span class="qtype-tag">Completar</span>
+    <div class="qnum">Pregunta 7 de 12</div>
+    <div class="qtxt">Completa con la palabra correcta:</div>
+    <p style="font-size:.92rem;line-height:2;color:var(--brown-l)">
+      "Según la UNESCO (2023), el rol del profesional educativo con IA es actuar como <input class="q-blank" id="qb7" placeholder="___"> crítico de estas herramientas."
+    </p>
+    <div class="fb" id="fb7"></div>
+  </div>
+
+  <!-- Q8 - MC -->
+  <div class="qblock"><span class="qtype-tag">Opción Múltiple</span>
+    <div class="qnum">Pregunta 8 de 12</div>
+    <div class="qtxt">Un coordinador de ONG quiere usar IA para analizar datos de 300 estudiantes. ¿Cuál es el primer paso más importante?</div>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="q8" value="a"> <span>Comprar una licencia costosa de software de análisis de datos</span></label>
+      <label class="opt"><input type="radio" name="q8" value="b"> <span>Tener los datos bien organizados en Excel o Google Sheets antes de usar cualquier herramienta de IA</span></label>
+      <label class="opt"><input type="radio" name="q8" value="c"> <span>Contratar a un experto en IA antes de hacer cualquier acción</span></label>
+      <label class="opt"><input type="radio" name="q8" value="d"> <span>Publicar los datos en redes sociales para recibir asesoría gratuita</span></label>
+    </div>
+    <div class="fb" id="fb8"></div>
+  </div>
+
+  <!-- Q9 - MC -->
+  <div class="qblock"><span class="qtype-tag">Opción Múltiple</span>
+    <div class="qnum">Pregunta 9 de 12</div>
+    <div class="qtxt">Según la UNESCO y expertos en educación, ¿cuál es el rol más apropiado del educador cuando trabaja con IA?</div>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="q9" value="a"> <span>Ejecutar exactamente lo que la IA sugiere sin filtro ni modificación</span></label>
+      <label class="opt"><input type="radio" name="q9" value="b"> <span>Evitar el uso de IA para preservar la autenticidad pedagógica</span></label>
+      <label class="opt"><input type="radio" name="q9" value="c"> <span>Actuar como guía crítico: usar la IA como apoyo aplicando criterio pedagógico, ético y contextual propio</span></label>
+      <label class="opt"><input type="radio" name="q9" value="d"> <span>Delegar toda la planificación didáctica a herramientas de IA</span></label>
+    </div>
+    <div class="fb" id="fb9"></div>
+  </div>
+
+  <!-- Q10 - ORDERING -->
+  <div class="qblock"><span class="qtype-tag">Ordenar</span>
+    <div class="qnum">Pregunta 10 de 12</div>
+    <div class="qtxt">Arrastra los pasos para ordenarlos correctamente: ¿Cuál es el proceso ideal para implementar una herramienta de IA en tu trabajo educativo?</div>
+    <div class="order-list" id="orderList">
+      <div class="order-item" draggable="true" data-id="C" ondragstart="odStart(event)" ondragover="odOver(event)" ondrop="odDrop(event)"><div class="order-num">·</div>Probar la herramienta con un caso real de mi trabajo</div>
+      <div class="order-item" draggable="true" data-id="A" ondragstart="odStart(event)" ondragover="odOver(event)" ondrop="odDrop(event)"><div class="order-num">·</div>Identificar una necesidad concreta o tarea repetitiva</div>
+      <div class="order-item" draggable="true" data-id="E" ondragstart="odStart(event)" ondragover="odOver(event)" ondrop="odDrop(event)"><div class="order-num">·</div>Evaluar los resultados y ajustar según el contexto</div>
+      <div class="order-item" draggable="true" data-id="B" ondragstart="odStart(event)" ondragover="odOver(event)" ondrop="odDrop(event)"><div class="order-num">·</div>Explorar qué herramientas de IA existen para esa necesidad</div>
+      <div class="order-item" draggable="true" data-id="D" ondragstart="odStart(event)" ondragover="odOver(event)" ondrop="odDrop(event)"><div class="order-num">·</div>Aplicarla de forma regular en mi rutina de trabajo</div>
+    </div>
+    <div class="fb" id="fb10"></div>
+  </div>
+
+  <!-- Q11 - MATCHING (dropdowns) -->
+  <div class="qblock"><span class="qtype-tag">Emparejar</span>
+    <div class="qnum">Pregunta 11 de 12</div>
+    <div class="qtxt">Empareja cada herramienta de IA con su uso educativo principal:</div>
+    <table class="qmatch-table">
+      <tr><td>ChatGPT / Claude.ai</td><td><select class="qmatch-sel" id="qm1"><option value="">— selecciona —</option><option value="A">Crear materiales visuales para el aula</option><option value="B">Redactar y generar texto educativo</option><option value="C">Traducir entre idiomas</option><option value="D">Analizar datos tabulares masivos</option></select></td></tr>
+      <tr><td>Google Translate / DeepL</td><td><select class="qmatch-sel" id="qm2"><option value="">— selecciona —</option><option value="A">Crear materiales visuales para el aula</option><option value="B">Redactar y generar texto educativo</option><option value="C">Traducir entre idiomas</option><option value="D">Analizar datos tabulares masivos</option></select></td></tr>
+      <tr><td>Canva con IA</td><td><select class="qmatch-sel" id="qm3"><option value="">— selecciona —</option><option value="A">Crear materiales visuales para el aula</option><option value="B">Redactar y generar texto educativo</option><option value="C">Traducir entre idiomas</option><option value="D">Analizar datos tabulares masivos</option></select></td></tr>
+      <tr><td>Google Sheets + IA</td><td><select class="qmatch-sel" id="qm4"><option value="">— selecciona —</option><option value="A">Crear materiales visuales para el aula</option><option value="B">Redactar y generar texto educativo</option><option value="C">Traducir entre idiomas</option><option value="D">Analizar datos tabulares masivos</option></select></td></tr>
+    </table>
+    <div class="fb" id="fb11"></div>
+  </div>
+
+  <!-- Q12 - MC scenario -->
+  <div class="qblock"><span class="qtype-tag">Escenario</span>
+    <div class="qnum">Pregunta 12 de 12</div>
+    <div class="qtxt">Una docente quiere usar IA para crear materiales adaptados a tres niveles de lectoescritura. Tiene el plan de estudios oficial del MINEDUC. ¿Qué acción describe el uso más ético y eficaz de la IA?</div>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="q12" value="a"> <span>Pedirle a la IA que diseñe el curriculum completo sin revisar el resultado</span></label>
+      <label class="opt"><input type="radio" name="q12" value="b"> <span>Describir los temas del plan de estudios a la IA, pedir materiales diferenciados, revisarlos pedagógicamente y adaptarlos al contexto cultural local</span></label>
+      <label class="opt"><input type="radio" name="q12" value="c"> <span>Publicar los datos de los estudiantes en la IA para que esta decida qué enseñar a cada uno</span></label>
+      <label class="opt"><input type="radio" name="q12" value="d"> <span>Usar los materiales de la IA exactamente como los genera, sin modificación</span></label>
+    </div>
+    <div class="fb" id="fb12"></div>
+  </div>
+
+  <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.5rem">
+    <button class="btn btn-g" onclick="submitQuiz()">✓ Enviar evaluación</button>
+    <button class="btn btn-s" onclick="resetQuiz()">↺ Reiniciar</button>
+  </div>
+
+  <!-- Score -->
+  <div class="score-box" id="scoreBox">
+    <div class="score-big" id="scoreBig"></div>
+    <div class="score-sub">puntos de 14 posibles</div>
+    <div class="score-pct" id="scorePct"></div>
+    <div class="score-bar-wrap"><div class="score-bar" id="scoreBar"></div></div>
+    <div class="score-msg" id="scoreMsg"></div>
+    <div style="margin-top:1.5rem;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+      <button class="btn btn-dl" onclick="downloadReport()">⬇ Descargar Reporte</button>
+      <button class="btn btn-s" onclick="window.print()">🖨 Imprimir</button>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Full References -->
+  <h3 class="sh" style="margin-bottom:.9rem">📚 Referencias Completas</h3>
+  <div class="ref-cards">
+    <div class="rc"><div class="rc-icon">📄</div><div><div class="rc-type">Documento oficial · UNESCO</div><div class="rc-title">Inteligencia Artificial y Educación: Guía para los encargados de formular políticas</div><div class="rc-meta">Miao, F., Holmes, W., Huang, R., & Zhang, H. (2021). UNESCO Publishing, París.</div><a href="https://unesdoc.unesco.org/ark:/48223/pf0000376709" target="_blank">→ Ver documento</a></div></div>
+    <div class="rc"><div class="rc-icon">📄</div><div><div class="rc-type">Libro académico · CCR</div><div class="rc-title">Artificial Intelligence in Education: Promises and Implications for Teaching and Learning</div><div class="rc-meta">Holmes, W., Bialik, M., & Fadel, C. (2019). Center for Curriculum Redesign, Boston.</div><a href="https://curriculumredesign.org" target="_blank">→ Sitio CCR</a></div></div>
+    <div class="rc"><div class="rc-icon">📄</div><div><div class="rc-type">Informe de política · UNESCO</div><div class="rc-title">Beijing Consensus on Artificial Intelligence and Education</div><div class="rc-meta">UNESCO. (2019). International Conference on AI and Education, Pekín.</div><a href="https://unesdoc.unesco.org/ark:/48223/pf0000368303" target="_blank">→ Ver documento</a></div></div>
+    <div class="rc"><div class="rc-icon">📄</div><div><div class="rc-type">Guía oficial · UNESCO 2023</div><div class="rc-title">Guidance for Generative AI in Education and Research</div><div class="rc-meta">UNESCO. (2023). UNESCO Publishing, París.</div><a href="https://unesdoc.unesco.org/ark:/48223/pf0000386693" target="_blank">→ Ver documento</a></div></div>
+    <div class="rc"><div class="rc-icon">🎬</div><div><div class="rc-type">Video educativo · UNESCO</div><div class="rc-title">IA en la Educación: Oportunidades y desafíos para América Latina</div><div class="rc-meta">Canal oficial UNESCO en Español. Serie sobre tecnología educativa y desarrollo.</div><a href="https://www.youtube.com/@UNESCOES" target="_blank">→ Canal UNESCO ES</a></div></div>
+    <div class="rc"><div class="rc-icon">🌐</div><div><div class="rc-type">Curso gratuito · Coursera</div><div class="rc-title">AI for Everyone — Inteligencia Artificial para todos</div><div class="rc-meta">Ng, A. (2019). DeepLearning.AI / Coursera. Subtítulos en español, sin requisitos técnicos.</div><a href="https://www.coursera.org/learn/ai-for-everyone" target="_blank">→ Acceder gratis</a></div></div>
+    <div class="rc"><div class="rc-icon">📊</div><div><div class="rc-type">Portal oficial · Guatemala</div><div class="rc-title">DIGEDUCA – Dirección General de Evaluación e Investigación Educativa</div><div class="rc-meta">MINEDUC Guatemala. Informes de evaluación del sistema educativo nacional.</div><a href="https://www.mineduc.gob.gt/digeduca/" target="_blank">→ Portal DIGEDUCA</a></div></div>
+    <div class="rc"><div class="rc-icon">🌐</div><div><div class="rc-type">Recurso para educadores</div><div class="rc-title">AI Literacy Resources for Educators</div><div class="rc-meta">Common Sense Education. (2023–2024). Guías de uso ético y pedagógico de la IA. Disponible en español.</div><a href="https://www.commonsense.org/education/ai" target="_blank">→ Explorar</a></div></div>
+  </div>
+
+  <div class="navbtns">
+    <button class="btn btn-s" onclick="goTo(2)">← Volver al Momento 2</button>
+    <button class="btn btn-p" onclick="goTo(1)">↺ Reiniciar OVA</button>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <strong>OVA: IA en la Gestión Educativa</strong><br>
+  Desarrollado para profesionales de la educación en Guatemala · Énfasis en contextos rurales<br>
+  Contenido con fines educativos. Las herramientas mencionadas son de acceso público.
+</footer>
+
+<script>
+/* ═══════════════════════════════════════════
+   NAVIGATION
+═══════════════════════════════════════════ */
+function goTo(n){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.step').forEach(s=>s.classList.remove('active','done'));
+  document.getElementById('sec'+n).classList.add('active');
+  document.getElementById('step'+n).classList.add('active');
+  for(let i=1;i<n;i++) document.getElementById('step'+i).classList.add('done');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(n===2) setTimeout(drawCmapLines,200);
+}
+
+/* ═══════════════════════════════════════════
+   ACTIVITY TABS
+═══════════════════════════════════════════ */
+function showAct(id, btn){
+  document.querySelectorAll('.act-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.act-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  if(id==='act-map') setTimeout(drawCmapLines,150);
+  if(id==='act-ws' && !wsBuilt) buildWordSearch();
+}
+
+/* ═══════════════════════════════════════════
+   CONCEPT MAP
+═══════════════════════════════════════════ */
+const cmData={
+  1:{title:'📊 Gestión Administrativa',
+     desc:'La IA automatiza tareas repetitivas: redacción de informes, comunicados a padres, organización de datos de asistencia y reportes para supervisores. Esto libera tiempo del director o coordinador para el trabajo pedagógico y el acompañamiento docente.',
+     tools:['ChatGPT','Claude.ai','Google Gemini','Notion AI']},
+  2:{title:'📚 Aprendizaje Personalizado',
+     desc:'La IA crea materiales educativos adaptados a distintos niveles, ritmos y estilos. Los docentes generan actividades diferenciadas para grupos heterogéneos, clave en aulas multigrado de zonas rurales de Guatemala.',
+     tools:['ChatGPT','Canva IA','Khan Academy','Duolingo']},
+  3:{title:'🌐 Comunicación e Inclusión',
+     desc:'Herramientas de IA facilitan la comunicación en comunidades multilingües, apoyando traducción a idiomas mayas (Kaqchikel, Q\'eqchi\', Mam, K\'iche\'). Siempre se requiere revisión de hablantes nativos para garantizar precisión cultural.',
+     tools:['Google Translate','DeepL','ChatGPT','Meta AI']},
+  4:{title:'📈 Evaluación y Datos',
+     desc:'La IA analiza datos de desempeño estudiantil, detecta patrones de riesgo de deserción y convierte hojas de cálculo en narrativas claras para reportes a donantes. Esencial para ONG y coordinadores de programas rurales.',
+     tools:['Sheets + IA','Claude.ai','ChatGPT','Power BI']}
+};
+
+function cmSel(n){
+  document.querySelectorAll('.cmap-node').forEach(nd=>nd.classList.remove('sel'));
+  document.getElementById('cm'+n).classList.add('sel');
+  const d=cmData[n];
+  document.getElementById('cmTitle').textContent=d.title;
+  document.getElementById('cmDesc').textContent=d.desc;
+  document.getElementById('cmTools').innerHTML=d.tools.map(t=>`<span class="ttag">${t}</span>`).join('');
+  document.getElementById('cmInfo').classList.add('vis');
+}
+
+function drawCmapLines(){
+  const bg=document.querySelector('.cmap-bg');
+  const svg=document.getElementById('cmapSvg');
+  const center=document.getElementById('cmCenter');
+  if(!bg||!svg||!center) return;
+  svg.innerHTML='';
+  const bRect=bg.getBoundingClientRect();
+  const cRect=center.getBoundingClientRect();
+  const cx=cRect.left+cRect.width/2-bRect.left;
+  const cy=cRect.top+cRect.height/2-bRect.top;
+  svg.setAttribute('height',bg.offsetHeight);
+  [1,2,3,4].forEach(i=>{
+    const nd=document.getElementById('cm'+i);
+    if(!nd) return;
+    const nRect=nd.getBoundingClientRect();
+    const nx=nRect.left+nRect.width/2-bRect.left;
+    const ny=nRect.top+nRect.height/2-bRect.top;
+    const line=document.createElementNS('http://www.w3.org/2000/svg','line');
+    line.setAttribute('x1',cx);line.setAttribute('y1',cy);
+    line.setAttribute('x2',nx);line.setAttribute('y2',ny);
+    line.setAttribute('stroke','#1B5E52');line.setAttribute('stroke-width','2');
+    line.setAttribute('stroke-opacity','0.4');line.setAttribute('stroke-dasharray','7 5');
+    svg.appendChild(line);
+  });
+}
+window.addEventListener('resize',drawCmapLines);
+
+/* ═══════════════════════════════════════════
+   MATCHING PRACTICE
+═══════════════════════════════════════════ */
+const matchAnswers={1:'F',2:'D',3:'C',4:'A',5:'E',6:'B'};
+let matchState={sel:null,matched:0,total:6};
+
+function matchLeft(id){
+  if(document.getElementById('ml-'+id).classList.contains('matched')) return;
+  document.querySelectorAll('.mitem').forEach(m=>{if(!m.classList.contains('matched'))m.classList.remove('sel-left','wrong')});
+  matchState.sel=id;
+  document.getElementById('ml-'+id).classList.add('sel-left');
+}
+function matchRight(letter){
+  if(!matchState.sel) return;
+  if(document.getElementById('mr-'+letter).classList.contains('matched')) return;
+  const correct=matchAnswers[matchState.sel]===letter;
+  if(correct){
+    document.getElementById('ml-'+matchState.sel).classList.add('matched');
+    document.getElementById('mr-'+letter).classList.add('matched');
+    matchState.matched++;
+    document.getElementById('matchScore').textContent=
+      matchState.matched===matchState.total
+      ? '✅ ¡Completaste todos los pares correctamente!' 
+      : `✓ ${matchState.matched} de ${matchState.total} pares encontrados`;
+  }else{
+    document.getElementById('ml-'+matchState.sel).classList.add('wrong');
+    document.getElementById('mr-'+letter).classList.add('wrong');
+    setTimeout(()=>{
+      document.getElementById('ml-'+matchState.sel).classList.remove('wrong','sel-left');
+      document.getElementById('mr-'+letter).classList.remove('wrong');
+    },700);
+  }
+  matchState.sel=null;
+}
+function resetMatch(){
+  document.querySelectorAll('.mitem').forEach(m=>m.classList.remove('matched','sel-left','wrong'));
+  matchState={sel:null,matched:0,total:6};
+  document.getElementById('matchScore').textContent='';
+}
+
+/* ═══════════════════════════════════════════
+   WORD SEARCH
+═══════════════════════════════════════════ */
+const WS_WORDS=[
+  {w:'ALGORITMO',def:'Conjunto de instrucciones que sigue la IA para resolver un problema'},
+  {w:'DATOS',def:'Información que alimenta y entrena los sistemas de IA'},
+  {w:'UNESCO',def:'Organización que lidera la agenda global de IA en educación'},
+  {w:'NEURAL',def:'Tipo de red que imita el funcionamiento del cerebro humano'},
+  {w:'MODELO',def:'Representación matemática entrenada para predecir o generar contenido'},
+  {w:'GESTION',def:'Proceso de administrar y organizar recursos y procesos educativos'},
+  {w:'RURAL',def:'Contexto donde la brecha digital es mayor y la IA puede ser más transformadora'},
+  {w:'DOCENTE',def:'Profesional cuyo rol es potenciado (no reemplazado) por la IA'},
+  {w:'BRECHA',def:'Desigualdad en acceso a tecnología entre poblaciones o regiones'},
+  {w:'DIGITAL',def:'Relativo a la tecnología y los sistemas computacionales modernos'}
+];
+const WS_SIZE=13;
+let wsGrid=[];
+let wsPositions={};
+let wsStart=null;
+let wsFound=new Set();
+let wsBuilt=false;
+let wsSel=null;
+
+function seededRand(seed){
+  let s=seed;
+  return()=>{s=(s*9301+49297)%233280;return s/233280};
+}
+
+function buildWordSearch(){
+  wsBuilt=true;
+  const rng=seededRand(137);
+  wsGrid=Array.from({length:WS_SIZE},()=>Array(WS_SIZE).fill(''));
+  wsPositions={};
+  const dirs=[{dr:0,dc:1},{dr:1,dc:0},{dr:1,dc:1}];
+  for(const {w} of WS_WORDS){
+    let placed=false;
+    for(let a=0;a<300&&!placed;a++){
+      const dir=dirs[Math.floor(rng()*3)];
+      const r=Math.floor(rng()*WS_SIZE);
+      const c=Math.floor(rng()*WS_SIZE);
+      const er=r+dir.dr*(w.length-1);
+      const ec=c+dir.dc*(w.length-1);
+      if(er>=WS_SIZE||ec>=WS_SIZE) continue;
+      let ok=true;
+      for(let i=0;i<w.length;i++){
+        const gr=r+dir.dr*i,gc=c+dir.dc*i;
+        if(wsGrid[gr][gc]&&wsGrid[gr][gc]!==w[i]){ok=false;break}
+      }
+      if(ok){
+        wsPositions[w]=new Set();
+        for(let i=0;i<w.length;i++){
+          const gr=r+dir.dr*i,gc=c+dir.dc*i;
+          wsGrid[gr][gc]=w[i];
+          wsPositions[w].add(`${gr},${gc}`);
+        }
+        placed=true;
+      }
+    }
+  }
+  const alpha='ABCDEFGHIJKLMNOPRSTUVWXYZ';
+  for(let r=0;r<WS_SIZE;r++)for(let c=0;c<WS_SIZE;c++)
+    if(!wsGrid[r][c]) wsGrid[r][c]=alpha[Math.floor(rng()*alpha.length)];
+  renderWS();
+}
+
+function renderWS(){
+  const tbl=document.getElementById('wsTable');
+  tbl.innerHTML='';
+  for(let r=0;r<WS_SIZE;r++){
+    const tr=document.createElement('tr');
+    for(let c=0;c<WS_SIZE;c++){
+      const td=document.createElement('td');
+      td.textContent=wsGrid[r][c];
+      td.dataset.r=r;td.dataset.c=c;
+      td.onclick=()=>wsClick(r,c,td);
+      tr.appendChild(td);
+    }
+    tbl.appendChild(tr);
+  }
+  const wl=document.getElementById('wsWordList');
+  wl.innerHTML=WS_WORDS.map(w=>`<div class="ws-word-item" id="wsw-${w.w}">${w.w}<span class="ws-def"></span></div>`).join('');
+}
+
+function wsClick(r,c,td){
+  if(td.classList.contains('ws-found')) return;
+  if(!wsStart){
+    wsStart={r,c};
+    document.querySelectorAll('.ws-table td').forEach(t=>t.classList.remove('ws-sel'));
+    td.classList.add('ws-sel');
+  } else {
+    const path=wsGetPath(wsStart,{r,c});
+    if(!path){wsStart={r,c};document.querySelectorAll('.ws-table td').forEach(t=>t.classList.remove('ws-sel'));td.classList.add('ws-sel');return}
+    const word=path.map(p=>wsGrid[p.r][p.c]).join('');
+    const revw=[...word].reverse().join('');
+    const found=WS_WORDS.find(w=>!wsFound.has(w.w)&&(w.w===word||w.w===revw));
+    if(found){
+      wsFound.add(found.w);
+      path.forEach(p=>{
+        const cell=document.querySelector(`.ws-table td[data-r="${p.r}"][data-c="${p.c}"]`);
+        if(cell){cell.classList.remove('ws-sel');cell.classList.add('ws-found')}
+      });
+      const wItem=document.getElementById('wsw-'+found.w);
+      if(wItem) wItem.classList.add('found');
+      const defPanel=document.getElementById('wsDefPanel');
+      document.getElementById('wsDefWord').textContent=found.w;
+      document.getElementById('wsDefText').textContent=found.def;
+      defPanel.style.display='block';
+    } else {
+      path.forEach(p=>{
+        const cell=document.querySelector(`.ws-table td[data-r="${p.r}"][data-c="${p.c}"]`);
+        if(cell){cell.classList.add('ws-wrong');setTimeout(()=>cell.classList.remove('ws-wrong','ws-sel'),500)}
+      });
+    }
+    wsStart=null;
+    document.querySelectorAll('.ws-table td:not(.ws-found)').forEach(t=>t.classList.remove('ws-sel'));
+  }
+}
+
+function wsGetPath(s,e){
+  const dr=e.r-s.r,dc=e.c-s.c;
+  if(dr!==0&&dc!==0&&Math.abs(dr)!==Math.abs(dc)) return null;
+  const len=Math.max(Math.abs(dr),Math.abs(dc))+1;
+  const sr=dr===0?0:dr/Math.abs(dr);
+  const sc=dc===0?0:dc/Math.abs(dc);
+  return Array.from({length:len},(_,i)=>({r:s.r+sr*i,c:s.c+sc*i}));
+}
+
+/* ═══════════════════════════════════════════
+   FILL IN BLANKS (Practice)
+═══════════════════════════════════════════ */
+const blankAnswers={b1:['inteligencia'],b2:['criticos','críticos'],b3:['conectividad'],b4:['representacion','representación'],b5:['aprendizaje']};
+function checkBlanks(){
+  let ok=0,total=5;
+  Object.entries(blankAnswers).forEach(([id,ans])=>{
+    const el=document.getElementById(id);
+    const val=el.value.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+    const correct=ans.some(a=>a.normalize('NFD').replace(/[\u0300-\u036f]/g,'')===val);
+    el.classList.remove('correct','incorrect');
+    el.classList.add(correct?'correct':'incorrect');
+    if(correct) ok++;
+  });
+  const res=document.getElementById('fillResult');
+  res.className='blank-result vis '+(ok===total?'ok':'bad');
+  res.textContent=ok===total?`✓ ¡Perfecto! Las 5 respuestas son correctas.`:`${ok} de ${total} correctas. Revisa las marcadas en rojo (pista: IA, crítico/a, conectividad, representación, aprendizaje).`;
+}
+function resetBlanks(){
+  ['b1','b2','b3','b4','b5'].forEach(id=>{
+    const el=document.getElementById(id);
+    el.value='';el.classList.remove('correct','incorrect');
+  });
+  const res=document.getElementById('fillResult');
+  res.className='blank-result';res.textContent='';
+}
+
+/* ═══════════════════════════════════════════
+   SCENARIOS ACCORDION
+═══════════════════════════════════════════ */
+function togSc(hdr){
+  const body=hdr.nextElementSibling;
+  const tog=hdr.querySelector('.sc-tog');
+  const isOpen=body.classList.contains('open');
+  document.querySelectorAll('.sc-body').forEach(b=>b.classList.remove('open'));
+  document.querySelectorAll('.sc-tog').forEach(t=>t.style.transform='');
+  if(!isOpen){body.classList.add('open');tog.style.transform='rotate(180deg)'}
+}
+
+/* ═══════════════════════════════════════════
+   ORDERING DRAG
+═══════════════════════════════════════════ */
+let dragSrc=null;
+function odStart(e){dragSrc=e.currentTarget;e.currentTarget.classList.add('dragging')}
+function odOver(e){e.preventDefault();document.querySelectorAll('.order-item').forEach(i=>i.classList.remove('drag-over'));e.currentTarget.classList.add('drag-over')}
+function odDrop(e){
+  e.preventDefault();
+  document.querySelectorAll('.order-item').forEach(i=>i.classList.remove('dragging','drag-over'));
+  if(dragSrc&&dragSrc!==e.currentTarget){
+    const list=document.getElementById('orderList');
+    const items=[...list.children];
+    const si=items.indexOf(dragSrc),di=items.indexOf(e.currentTarget);
+    if(si<di) list.insertBefore(dragSrc,e.currentTarget.nextSibling);
+    else list.insertBefore(dragSrc,e.currentTarget);
+  }
+  dragSrc=null;
+}
+
+/* ═══════════════════════════════════════════
+   QUIZ
+═══════════════════════════════════════════ */
+const tfState={};
+function setTF(q,v){
+  tfState[q]=v;
+  document.getElementById('tf'+q+'v').classList.toggle('sel',v==='V');
+  document.getElementById('tf'+q+'f').classList.toggle('sel',v==='F');
+}
+
+// Correct answers
+const QA={
+  q1:{type:'mc',correct:'b'},
+  q2:{type:'tf',correct:'F'},
+  q3:{type:'tf',correct:'V'},
+  q4:{type:'tf',correct:'F'},
+  q5:{type:'mc',correct:'b'},
+  q6:{type:'blank',correct:['brechas']},
+  q7:{type:'blank',correct:['guia','guía']},
+  q8:{type:'mc',correct:'b'},
+  q9:{type:'mc',correct:'c'},
+  q10:{type:'order',correct:['A','B','C','D','E']},
+  q11:{type:'match',correct:{qm1:'B',qm2:'C',qm3:'A',qm4:'D'}},
+  q12:{type:'mc',correct:'b'}
+};
+
+const QFB={
+  q1:{ok:'✓ Correcto. La IA es un conjunto de tecnologías (no un robot físico) que simula capacidades inteligentes humanas como entender texto y aprender de datos [Holmes et al., 2019].',
+      bad:'✗ Incorrecto. La IA no es un robot físico ni requiere infraestructura especial. Es software accesible desde herramientas web gratuitas como ChatGPT o Claude.ai.'},
+  q2:{ok:'✓ Correcto: Falso. Ningún sistema de IA puede reemplazar al docente. La UNESCO (2021) y Holmes et al. (2019) coinciden en que el rol pedagógico, relacional y contextual del docente es insustituible.',
+      bad:'✗ Incorrecto. La respuesta correcta es FALSO. La IA es una herramienta de apoyo; el docente sigue siendo el actor central del proceso educativo [UNESCO, 2021].'},
+  q3:{ok:'✓ Correcto: Verdadero. Herramientas como ChatGPT permiten redactar comunicados, informes y materiales en una fracción del tiempo habitual, como ilustra el caso de María Elena en Sololá.',
+      bad:'✗ Incorrecto. La respuesta es VERDADERO. La IA generativa puede reducir significativamente el tiempo en tareas de redacción administrativa.'},
+  q4:{ok:'✓ Correcto: Falso. Los modelos de IA están entrenados principalmente en inglés y español estándar. Idiomas como el Kaqchikel tienen representación muy limitada, lo que genera errores y sesgos.',
+      bad:'✗ Incorrecto. La respuesta es FALSO. Los idiomas mayas guatemaltecos tienen escasa representación en los sistemas de IA actuales, lo cual es una limitación importante [UNESCO, 2023].'},
+  q5:{ok:'✓ Correcto. La conectividad limitada y la brecha lingüística (escasa representación de idiomas mayas) son las principales limitaciones técnicas en Guatemala rural.',
+      bad:'✗ Incorrecto. La IA sí funciona en español y está disponible para cualquier organización. La barrera clave en Guatemala rural es la conectividad y la poca cobertura de idiomas indígenas.'},
+  q6:{ok:'✓ Correcto. La UNESCO (2021) señala explícitamente que la IA puede reducir las "brechas" educativas entre poblaciones con distintos niveles de acceso y recursos.',
+      bad:'✗ Incorrecto. La palabra correcta es "BRECHAS". La UNESCO (2021) habla de reducir las brechas educativas como uno de los potenciales de la IA en contextos de desarrollo.'},
+  q7:{ok:'✓ Correcto. La UNESCO (2023) en su Guidance for Generative AI establece que el educador debe ser un "guía" crítico que orienta el uso de la IA con criterio pedagógico y ético.',
+      bad:'✗ Incorrecto. La palabra clave es "GUÍA". La UNESCO (2023) recomienda que los educadores actúen como guías críticos del uso de herramientas de IA, no como usuarios pasivos.'},
+  q8:{ok:'✓ Correcto. Organizar los datos primero es el paso fundamental. La IA analiza mejor información estructurada y clara. Sin datos organizados, cualquier herramienta dará resultados pobres.',
+      bad:'✗ Incorrecto. El primer paso siempre es organizar los datos (en Excel o Google Sheets). La IA puede analizar después sin necesidad de licencias costosas ni expertos externos.'},
+  q9:{ok:'✓ Correcto. La UNESCO (2021, 2023) y Holmes et al. (2019) coinciden: el educador debe ser guía crítico, usar la IA como apoyo y siempre aplicar su criterio pedagógico, ético y contextual.',
+      bad:'✗ Incorrecto. El rol apropiado es el de guía crítico [UNESCO, 2021]. La IA nunca debe usarse sin filtro ni puede sustituir el criterio profesional del educador.'},
+  q10:{ok:'✓ Correcto. El orden ideal es: A (Identificar necesidad) → B (Explorar herramientas) → C (Probar) → D (Aplicar) → E (Evaluar y ajustar). Este proceso garantiza un uso reflexivo y efectivo.',
+       bad:'✗ Incorrecto. El orden correcto es: 1) Identificar necesidad, 2) Explorar herramientas, 3) Probar con un caso real, 4) Aplicar a la rutina, 5) Evaluar y ajustar. Implementar sin identificar la necesidad lleva a uso ineficaz.'},
+  q11:{ok:'✓ Correcto. Cada herramienta tiene un uso principal: ChatGPT/Claude → texto, Translate/DeepL → traducción, Canva IA → visual, Sheets+IA → análisis de datos.',
+       bad:'✗ Hay una o más asignaciones incorrectas. Recuerda: ChatGPT/Claude → texto educativo, Translate/DeepL → traducción interlingüe, Canva IA → materiales visuales, Sheets+IA → análisis de datos tabulares.'},
+  q12:{ok:'✓ Correcto. El uso ético y eficaz implica: dar contexto del currículum oficial, revisar pedagógicamente los resultados, adaptar al contexto cultural local. La IA apoya, el profesional decide.',
+       bad:'✗ Incorrecto. La respuesta correcta es B. El uso responsable de la IA siempre incluye revisión profesional, adaptación cultural y protección de datos de los estudiantes [UNESCO, 2023].'}
+};
+
+let quizResults=[];
+let quizScore=0;
+
+function submitQuiz(){
+  let total=0,score=0;
+  quizResults=[];
+
+  // Q1,Q5,Q8,Q9,Q12 - MC (1pt each)
+  ['q1','q5','q8','q9','q12'].forEach(qid=>{
+    const n=qid.replace('q','');
+    const sel=document.querySelector(`input[name="${qid}"]:checked`);
+    const ans=sel?sel.value:null;
+    const correct=QA[qid].correct;
+    const isOk=ans===correct;
+    total++;if(isOk)score++;
+    showMCFB(n,ans,correct,isOk,qid);
+    const userLabel=ans?document.querySelector(`input[name="${qid}"][value="${ans}"]`)?.parentElement?.querySelector('span')?.textContent:'Sin respuesta';
+    const correctLabel=document.querySelector(`input[name="${qid}"][value="${correct}"]`)?.parentElement?.querySelector('span')?.textContent||correct;
+    quizResults.push({num:parseInt(n),type:'Opción Múltiple',text:document.querySelector('#sec3 .qblock:nth-child('+(parseInt(n))+') .qtxt')?.textContent||'',user:userLabel,correct:correctLabel,ok:isOk,fb:isOk?QFB[qid].ok:QFB[qid].bad});
+  });
+
+  // Q2,Q3,Q4 - TF (1pt each)
+  [2,3,4].forEach(n=>{
+    const qid='q'+n;
+    const ans=tfState[n]||null;
+    const correct=QA[qid].correct;
+    const isOk=ans===correct;
+    total++;if(isOk)score++;
+    const fb=document.getElementById('fb'+n);
+    fb.textContent=isOk?QFB[qid].ok:QFB[qid].bad;
+    fb.className='fb '+(isOk?'show-ok':'show-bad');
+    document.getElementById('tf'+n+'v').classList.remove('sel','correct','incorrect');
+    document.getElementById('tf'+n+'f').classList.remove('sel','correct','incorrect');
+    if(ans==='V') document.getElementById('tf'+n+'v').classList.add(isOk?'correct':'incorrect');
+    if(ans==='F') document.getElementById('tf'+n+'f').classList.add(isOk?'correct':'incorrect');
+    if(!isOk) document.getElementById('tf'+n+(correct==='V'?'v':'f')).classList.add('correct');
+    quizResults.push({num:n,type:'Verdadero/Falso',text:'',user:ans==='V'?'Verdadero':ans==='F'?'Falso':'Sin respuesta',correct:correct==='V'?'Verdadero':'Falso',ok:isOk,fb:isOk?QFB[qid].ok:QFB[qid].bad});
+  });
+
+  // Q6,Q7 - Blank (1pt each)
+  [6,7].forEach(n=>{
+    const qid='q'+n;
+    const el=document.getElementById('qb'+n);
+    const val=(el.value||'').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+    const isOk=QA[qid].correct.some(a=>a.normalize('NFD').replace(/[\u0300-\u036f]/g,'')===val);
+    total++;if(isOk)score++;
+    el.classList.remove('correct','incorrect');el.classList.add(isOk?'correct':'incorrect');
+    const fb=document.getElementById('fb'+n);
+    fb.textContent=isOk?QFB[qid].ok:QFB[qid].bad;
+    fb.className='fb '+(isOk?'show-ok':'show-bad');
+    quizResults.push({num:n,type:'Completar',text:'',user:el.value||'Sin respuesta',correct:QA[qid].correct[0].toUpperCase(),ok:isOk,fb:isOk?QFB[qid].ok:QFB[qid].bad});
+  });
+
+  // Q10 - Ordering (2pt: 1 if ≥3 correct pos, 2 if all)
+  const orderItems=[...document.getElementById('orderList').children];
+  const orderIds=orderItems.map(i=>i.dataset.id);
+  const correctOrder=QA.q10.correct;
+  let correctPos=orderIds.filter((id,i)=>id===correctOrder[i]).length;
+  const orderPts=correctPos===5?2:correctPos>=3?1:0;
+  total+=2;score+=orderPts;
+  orderItems.forEach((item,i)=>{
+    item.querySelector('.order-num').textContent=i+1;
+    item.classList.remove('correct-pos','wrong-pos');
+    item.classList.add(item.dataset.id===correctOrder[i]?'correct-pos':'wrong-pos');
+  });
+  const fb10=document.getElementById('fb10');
+  const isOk10=orderPts===2;
+  fb10.className='fb '+(isOk10?'show-ok':'show-bad');
+  fb10.innerHTML=(isOk10?QFB.q10.ok:QFB.q10.bad)+`<div class="fb-why">Orden correcto: 1) Identificar necesidad, 2) Explorar herramientas, 3) Probar, 4) Aplicar, 5) Evaluar. Tu puntaje: ${orderPts}/2.</div>`;
+  quizResults.push({num:10,type:'Ordenar',text:'',user:orderIds.join(' → '),correct:'A → B → C → D → E',ok:isOk10,fb:isOk10?QFB.q10.ok:QFB.q10.bad});
+
+  // Q11 - Matching (2pt: 0.5 per pair)
+  const matchCorrect=QA.q11.correct;
+  let matchPts=0;
+  ['qm1','qm2','qm3','qm4'].forEach(id=>{
+    const sel=document.getElementById(id);
+    const isOk=sel.value===matchCorrect[id];
+    if(isOk) matchPts+=0.5;
+    sel.classList.remove('correct','incorrect');sel.classList.add(isOk?'correct':'incorrect');
+  });
+  total+=2;score+=matchPts;
+  const fb11=document.getElementById('fb11');
+  const isOk11=matchPts===2;
+  fb11.className='fb '+(isOk11?'show-ok':'show-bad');
+  fb11.innerHTML=(isOk11?QFB.q11.ok:QFB.q11.bad)+`<div class="fb-why">Tu puntaje en emparejamiento: ${matchPts}/2.</div>`;
+  quizResults.push({num:11,type:'Emparejar',text:'',user:`${matchPts*2} de 4 pares correctos`,correct:'ChatGPT→Texto, Translate→Traducción, Canva→Visual, Sheets→Datos',ok:isOk11,fb:isOk11?QFB.q11.ok:QFB.q11.bad});
+
+  quizScore=Math.round(score*10)/10;
+  showScore(quizScore,total);
+  document.getElementById('scoreBox').scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+function showMCFB(n,ans,correct,isOk,qid){
+  document.querySelectorAll(`input[name="q${n}"]`).forEach(opt=>{
+    opt.parentElement.classList.remove('correct','incorrect');
+  });
+  if(ans){
+    document.querySelector(`input[name="q${n}"][value="${ans}"]`).parentElement.classList.add(isOk?'correct':'incorrect');
+    if(!isOk) document.querySelector(`input[name="q${n}"][value="${correct}"]`).parentElement.classList.add('correct');
+  }
+  const fb=document.getElementById('fb'+n);
+  fb.className='fb '+(isOk?'show-ok':'show-bad');
+  fb.innerHTML=(isOk?QFB[qid].ok:QFB[qid].bad);
+}
+
+function showScore(s,t){
+  const box=document.getElementById('scoreBox');
+  box.classList.add('vis');
+  document.getElementById('scoreBig').textContent=s+'/'+t;
+  const pct=Math.round((s/t)*100);
+  document.getElementById('scorePct').textContent=pct+'% de respuestas correctas';
+  document.getElementById('scoreBar').style.width=pct+'%';
+  const msg=pct>=85?'🎉 ¡Excelente! Dominas los conceptos clave de IA en educación.':
+             pct>=60?'👍 Bien. Tienes una base sólida. Repasa los temas donde tuviste dificultad.':
+                     '📖 Sigue adelante. Revisa los Momentos 1 y 2 y vuelve a intentarlo.';
+  document.getElementById('scoreMsg').textContent=msg;
+}
+
+function resetQuiz(){
+  document.querySelectorAll('.fb').forEach(f=>{f.className='fb';f.innerHTML=''});
+  document.querySelectorAll('.opt').forEach(o=>o.classList.remove('correct','incorrect'));
+  document.querySelectorAll('.tf-btn').forEach(b=>b.classList.remove('sel','correct','incorrect'));
+  document.querySelectorAll('.q-blank').forEach(b=>{b.value='';b.classList.remove('correct','incorrect')});
+  document.querySelectorAll('.qmatch-sel').forEach(s=>{s.value='';s.classList.remove('correct','incorrect')});
+  document.querySelectorAll('input[type="radio"]').forEach(r=>r.checked=false);
+  Object.keys(tfState).forEach(k=>delete tfState[k]);
+  document.getElementById('scoreBox').classList.remove('vis');
+  quizResults=[];quizScore=0;
+}
+
+/* ═══════════════════════════════════════════
+   DOWNLOAD REPORT
+═══════════════════════════════════════════ */
+function downloadReport(){
+  if(!quizResults.length){alert('Primero completa y envía la evaluación.');return}
+  const name=document.getElementById('stuName').value||'Participante';
+  const date=new Date().toLocaleDateString('es-GT',{year:'numeric',month:'long',day:'numeric'});
+  const pct=Math.round((quizScore/14)*100);
+
+  const rows=quizResults.map((r,i)=>`
+    <tr style="background:${r.ok?'#f0faf5':'#fff8f5'}">
+      <td style="padding:.6rem .8rem;font-weight:700;color:#1B5E52">${r.num}</td>
+      <td style="padding:.6rem .8rem;font-size:.82rem;color:#555">${r.type}</td>
+      <td style="padding:.6rem .8rem;font-size:.82rem">${r.user}</td>
+      <td style="padding:.6rem .8rem;font-size:.82rem;color:#1B5E52">${r.correct}</td>
+      <td style="padding:.6rem .8rem;text-align:center;font-size:1rem">${r.ok?'✅':'❌'}</td>
+    </tr>
+    <tr style="background:${r.ok?'#e8f7f0':'#fef3ee'}">
+      <td colspan="5" style="padding:.4rem .8rem 1rem;font-size:.78rem;color:${r.ok?'#1a7a3c':'#C4622D'};font-style:italic">${r.fb}</td>
+    </tr>`).join('');
+
+  const html=`<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8">
+<title>Reporte – OVA IA en Gestión Educativa</title>
+<style>
+  body{font-family:Georgia,serif;max-width:820px;margin:2rem auto;padding:0 1.5rem;color:#2C1810}
+  h1{color:#1B5E52;font-size:1.5rem;margin-bottom:.3rem}
+  h2{color:#C4622D;font-size:1rem;font-weight:normal;margin-bottom:1.5rem}
+  .meta{display:flex;gap:2rem;flex-wrap:wrap;background:#F7F3EE;border-radius:8px;padding:1rem 1.2rem;margin-bottom:1.5rem}
+  .meta-item{flex:1;min-width:120px}.meta-item label{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:#C4622D;display:block;margin-bottom:.2rem}
+  .meta-item .val{font-size:1.1rem;font-weight:700;color:#1B5E52}
+  .bar-wrap{background:#EDE8E1;border-radius:20px;height:14px;margin:.8rem 0;overflow:hidden}
+  .bar{height:100%;border-radius:20px;background:#1B5E52;width:${pct}%}
+  table{width:100%;border-collapse:collapse;margin-top:1.5rem;font-family:Arial,sans-serif}
+  th{background:#1B5E52;color:#fff;padding:.6rem .8rem;font-size:.8rem;text-align:left}
+  tr:hover{filter:brightness(.97)}
+  .footer{margin-top:2rem;font-size:.75rem;color:#888;text-align:center;border-top:1px solid #ddd;padding-top:1rem}
+  @media print{body{margin:.5rem}button{display:none}}
+</style></head><body>
+<div style="border-left:5px solid #1B5E52;padding-left:1rem;margin-bottom:1.5rem">
+  <h1>Reporte de Evaluación</h1>
+  <h2>OVA: Inteligencia Artificial en la Gestión Educativa</h2>
+</div>
+<div class="meta">
+  <div class="meta-item"><label>Participante</label><div class="val">${name}</div></div>
+  <div class="meta-item"><label>Fecha</label><div class="val">${date}</div></div>
+  <div class="meta-item"><label>Puntaje</label><div class="val">${quizScore} / 14</div></div>
+  <div class="meta-item"><label>Porcentaje</label><div class="val">${pct}%</div></div>
+</div>
+<div class="bar-wrap"><div class="bar"></div></div>
+<p style="font-size:.9rem;color:#5C3D2E;line-height:1.6;margin:.5rem 0 1.5rem">
+  ${pct>=85?'🎉 Excelente desempeño. Demuestra dominio de los conceptos clave de IA en educación.':pct>=60?'👍 Buen desempeño. Se recomienda reforzar los temas donde hubo dificultad.':'📖 Se recomienda revisar los contenidos del Momento 1 y 2 antes de repetir la evaluación.'}
+</p>
+<table>
+  <thead><tr><th>#</th><th>Tipo</th><th>Tu respuesta</th><th>Respuesta correcta</th><th>Resultado</th></tr></thead>
+  <tbody>${rows}</tbody>
+</table>
+<div class="footer">
+  OVA: IA en la Gestión Educativa · Desarrollado para profesionales de educación en Guatemala<br>
+  Generado el ${date} · Contenido basado en UNESCO (2021, 2023), Holmes et al. (2019)
+</div>
+</body></html>`;
+
+  const blob=new Blob([html],{type:'text/html'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;a.download=`Reporte_OVA_IA_${name.replace(/\s+/g,'_')}.html`;
+  document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(url);document.body.removeChild(a)},100);
+}
+
+/* ═══ INIT ═══ */
+window.addEventListener('load',()=>{
+  setTimeout(drawCmapLines,300);
+});
+</script>
+</body>
+</html>
